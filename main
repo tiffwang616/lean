@@ -1,0 +1,13 @@
+
+import Mathlib
+
+def IsBaseWieferichPrime (b p : ℕ) : Prop :=
+  Nat.Prime p ∧ p ^ 2 ∣ b ^ (p - 1) - 1
+
+def GoodBase (b : ℕ) : Prop :=
+  1 < b ∧
+  IsBaseWieferichPrime b 2 ∧
+  IsBaseWieferichPrime b 3
+
+def Solutions : Set ℕ :=
+  {b | GoodBase b}
